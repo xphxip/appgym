@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIC - Combustível de Alta Performance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Screen -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-container">
+                <h1 class="brand-logo">KINETIC</h1>
+                <p class="brand-subtitle">COMBUSTÍVEL DE ALTA PERFORMANCE</p>
+                
+                <form id="auth-form">
+                    <div id="name-group" class="input-group hidden">
+                        <label>NOME</label>
+                        <input type="text" id="name-input" placeholder="João Silva">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>E-MAIL</label>
+                        <input type="email" id="email-input" placeholder="joao@exemplo.com" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>SENHA</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password-input" placeholder="••••••••" required>
+                            <button type="button" id="toggle-password" class="icon-btn">👁️</button>
+                        </div>
+                        <div id="password-hint" class="hidden" style="color: var(--text-grey); font-size: 0.7rem; margin-top: 8px;">
+                            Dica: Mín. 8 caracteres, 1 Maiúscula, 1 Número, 1 Símbolo especial.
+                        </div>
+                        <span id="password-error" class="error-text"></span>
+                    </div>
+
+                    <div id="auth-error" class="error-text"></div>
+                    
+                    <button type="submit" id="submit-auth-btn" class="primary-btn">ENTRAR</button>
+                </form>
+                
+                <p class="switch-auth">
+                    <span id="auth-toggle-text">Não tem uma conta?</span>
+                    <a href="#" id="auth-toggle-link">Cadastre-se</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Onboarding Screen -->
+        <div id="onboarding-screen" class="screen hidden">
+            <div class="auth-container" style="margin: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2 class="brand-logo small">CALIBRAÇÃO</h2>
+                    <a href="#" id="ob-logout-btn" style="color: var(--text-grey); font-size: 0.8rem; text-decoration: none;">Sair da Conta</a>
+                </div>
+                <div class="progress-bar" style="margin: 16px 0 32px 0;">
+                    <div class="progress-fill" id="onboarding-progress" style="width: 33%"></div>
+                </div>
+                
+                <div id="onboarding-step-1" class="onboarding-step active">
+                    <h3>Dados Básicos</h3>
+                    <p class="brand-subtitle" style="margin-bottom: 24px;">VAMOS CONSTRUIR SEU PERFIL</p>
+                    <div class="input-group">
+                        <label>IDADE</label>
+                        <input type="number" id="ob-age" placeholder="25">
+                    </div>
+                    <div class="input-group">
+                        <label>GÊNERO</label>
+                        <select id="ob-gender" class="kinetic-select">
+                            <option value="male">Masculino</option>
+                            <option value="female">Feminino</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="onboarding-step-2" class="onboarding-step hidden">
+                    <h3>Métricas</h3>
+                    <p class="brand-subtitle" style="margin-bottom: 24px;">SEU ESTADO FÍSICO</p>
+                    <div class="input-group">
+                        <label>PESO (kg)</label>
+                        <input type="number" id="ob-weight" placeholder="75.0" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>ALTURA (cm)</label>
+                        <input type="number" id="ob-height" placeholder="180">
+                    </div>
+                </div>
+
+                <div id="onboarding-step-3" class="onboarding-step hidden">
+                    <h3>Estilo de Vida e Meta</h3>
+                    <p class="brand-subtitle" style="margin-bottom: 24px;">SEUS OBJETIVOS</p>
+                    <div class="input-group">
+                        <label>NÍVEL DE ATIVIDADE</label>
+                        <select id="ob-activity" class="kinetic-select">
+                            <option value="sedentary">Sedentário</option>
+                            <option value="light">Atividade Leve</option>
+                            <option value="moderate">Moderado</option>
+                            <option value="active">Muito Ativo</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>META</label>
+                        <select id="ob-goal" class="kinetic-select">
+                            <option value="lose">Perder Peso</option>
+                            <option value="maintain">Manter o Peso</option>
+                            <option value="gain">Ganhar Massa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="onboarding-controls" style="display: flex; gap: 16px; margin-top: 32px;">
+                    <button id="ob-prev-btn" class="primary-btn" style="background-color: var(--card-dark); color: white; display: none;">VOLTAR</button>
+                    <button id="ob-next-btn" class="primary-btn">AVANÇAR</button>
+                    <button id="ob-finish-btn" class="primary-btn hidden">COMEÇAR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- End Auth -->
+        <div id="dashboard-screen" class="screen hidden pb-nav" style="padding: 20px;">
+            <header style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="brand-logo small" style="margin: 0; font-size: 1.5rem;">KINETIC</h2>
+                <div id="date-display" class="text-grey" style="font-size: 0.9rem;">Today</div>
+            </header>
+
+            <h3 style="font-size: 0.9rem; color: var(--text-grey); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;">DAILY FUEL STATUS</h3>
+            <div class="glass" style="margin-bottom: 24px; padding: 24px;">
+                <div style="display: flex; align-items: baseline; gap: 8px;">
+                    <h3 style="font-size: 3rem; color: white; line-height: 1;" id="dash-calories">0</h3>
+                    <span style="font-size: 1.2rem; color: var(--text-grey);">kcal</span>
+                </div>
+                <p class="text-grey" style="margin-top: 4px; font-size: 0.9rem;">Target: <span id="dash-target">0</span> kcal</p>
+                
+                <!-- Macros Progress -->
+                <div class="macros-container" style="margin-top: 24px; display: flex; gap: 16px;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                            <span style="font-size: 0.8rem; color: var(--text-grey);">Protein</span>
+                            <span style="font-size: 0.8rem; font-weight: bold;" id="dash-pro">0g</span>
+                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-pro" style="background-color: #FFA500; width: 0%;"></div></div>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                            <span style="font-size: 0.8rem; color: var(--text-grey);">Carbs</span>
+                            <span style="font-size: 0.8rem; font-weight: bold;" id="dash-car">0g</span>
+                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-car" style="background-color: var(--neon-yellow); width: 0%;"></div></div>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                            <span style="font-size: 0.8rem; color: var(--text-grey);">Fat</span>
+                            <span style="font-size: 0.8rem; font-weight: bold;" id="dash-fat">0g</span>
+                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-fat" style="background-color: #FF4500; width: 0%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Meals -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3 style="font-size: 1.1rem;">Today's Meals</h3>
+                <button class="primary-btn" onclick="openAddFood('', 'Geral')" style="margin: 0; padding: 6px 12px; font-size: 0.8rem; width: auto; background: var(--neon-yellow); color: black; border-radius: 20px;">+ Log Food</button>
+            </div>
+            <div id="meals-container" style="margin-bottom: 24px;">
+                <p style="text-align:center; color: var(--text-grey);">Carregando...</p>
+                <!-- Injected via JS -->
+            </div>
+            
+            <!-- Hydration Tank -->
+            <h3 style="font-size: 1.1rem; margin-bottom: 16px;">Hydration</h3>
+            <div class="glass" style="position: relative; overflow: hidden; height: 160px; display: flex; align-items: flex-end; padding: 0;">
+                <!-- Water Fill Background -->
+                <div id="hydration-fill" style="position: absolute; bottom: 0; left: 0; right: 0; height: 0%; background: linear-gradient(180deg, rgba(204,255,0,0.2) 0%, rgba(204,255,0,0.05) 100%); transition: height 0.8s ease-out; z-index: 1;"></div>
+                
+                <div style="position: absolute; top: 16px; left: 16px; z-index: 2;">
+                    <p style="color: var(--text-grey); font-size: 0.9rem; margin-bottom: 4px;">Target: <span id="dash-water-target">0</span>L</p>
+                    <div style="display: flex; align-items: baseline; gap: 4px;">
+                        <h3 style="font-size: 2.5rem; color: white; line-height: 1;" id="dash-water">0.0</h3>
+                        <span style="font-size: 1.2rem; color: var(--text-grey);">L</span>
+                    </div>
+                </div>
+                
+                <div style="position: absolute; bottom: 16px; right: 16px; z-index: 2; display: flex; gap: 8px;">
+                    <button class="icon-btn" onclick="addWater(0.25)" style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 50%; font-size: 1rem; color: white;">+<br><span style="font-size:0.5rem">250</span></button>
+                    <button class="icon-btn" onclick="addWater(0.50)" style="background: var(--card-dark); width: 40px; height: 40px; border-radius: 50%; font-size: 1rem; color: var(--neon-yellow);">+<br><span style="font-size:0.5rem">500</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workouts Screen -->
+        <div id="workouts-screen" class="screen hidden pb-nav" style="padding: 20px;">
+            <header style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+                <div class="user-avatar small-avatar" id="workout-avatar" style="width: 30px; height: 30px; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: black; font-family: var(--font-brand);"></div>
+                <h2 class="brand-logo small" style="margin: 0; font-size: 1.2rem;">KINETIC</h2>
+                <div style="width: 30px;"></div> <!-- Spacer -->
+            </header>
+            
+            <h1 style="font-family: var(--font-brand); font-weight: 900; font-size: 2.8rem; font-style: italic; line-height: 1; margin-bottom: 16px;">WEEKLY<br>FLOW</h1>
+            <div class="days-scroll" id="days-container">
+                <!-- Dynamically filled -->
+            </div>
+            
+            <main class="workouts-content" style="margin-top: 24px;">
+                <h3 id="current-day-title" style="margin-bottom:16px; display: none;">Segunda</h3>
+                <div id="workout-list">
+                    <!-- Injected by JS -->
+                </div>
+            </main>
+            
+            <!-- FAB: Add Exercise -->
+            <button id="add-ex-btn" class="primary-btn" style="position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); width: calc(100% - 48px); max-width: 400px; z-index: 50; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 30px; font-size: 0.9rem; letter-spacing: 1px;">
+                <span style="font-size: 1.5rem; line-height: 0;">+</span> ADD EXERCISE
+            </button>
+        </div>
+
+        <!-- Profile Screen -->
+        <div id="profile-screen" class="screen hidden">
+            <header>
+                <h2 class="brand-logo small">PERFIL</h2>
+            </header>
+            <div style="text-align: center; margin-bottom: 32px;">
+                <div class="user-avatar" style="width: 100px; height: 100px; font-size: 2.5rem; display: inline-flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;" id="big-avatar">?</div>
+                <h2 id="prof-name">Nome</h2>
+                <p id="prof-email" class="brand-subtitle" style="margin: 0; letter-spacing: 1px;">email</p>
+            </div>
+            
+            <div class="glass">
+                <div class="info-row" style="display: flex; justify-content: space-between;">
+                    <span class="text-grey">Peso</span>
+                    <strong id="prof-weight">- kg</strong>
+                </div>
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 16px 0;">
+                <div class="info-row" style="display: flex; justify-content: space-between;">
+                    <span class="text-grey">Altura</span>
+                    <strong id="prof-height">- cm</strong>
+                </div>
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 16px 0;">
+                <div class="info-row" style="display: flex; justify-content: space-between;">
+                    <span class="text-grey">Meta</span>
+                    <strong id="prof-goal" style="text-transform: capitalize;">-</strong>
+                </div>
+            </div>
+
+
+
+            <div class="glass" style="margin-top: 24px; padding: 0;">
+                <div onclick="document.getElementById('config-modal').classList.remove('hidden'); document.getElementById('config-modal').classList.add('active');" style="padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                    <span style="font-weight: 600;"><span style="margin-right: 12px;">⚙️</span>Configurações do App</span>
+                    <span style="color: var(--text-grey);">›</span>
+                </div>
+                <div onclick="document.getElementById('legal-modal').classList.remove('hidden'); document.getElementById('legal-modal').classList.add('active'); document.getElementById('legal-title').innerText='TRM-USO'; document.getElementById('legal-content').innerHTML='<p>Ao utilizar o aplicativo <strong>KINETIC</strong>, você concorda em se submeter às nossas regras alimentares e treinos. O app tem caráter consultivo e as informações dispostas não substituem uma recomendação médica clínica.</p>'" style="padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                    <span style="font-weight: 600;"><span style="color: var(--neon-yellow); margin-right: 12px;">📜</span>Termos de Uso</span>
+                    <span style="color: var(--text-grey);">›</span>
+                </div>
+                <div onclick="document.getElementById('legal-modal').classList.remove('hidden'); document.getElementById('legal-modal').classList.add('active'); document.getElementById('legal-title').innerText='LICENÇA'; document.getElementById('legal-content').innerHTML='<p><strong>Licença de Software V1.0</strong><br><br>Todos os direitos reservados à equipe de desenvolvimento Full-Stack KINETIC. Códigos-fonte, identidade visual e banco de dados do usuário estão sob regência das leis internacionais de Propriedade Intelectual.</p>'" style="padding: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                    <span style="font-weight: 600;"><span style="color: var(--neon-yellow); margin-right: 12px;">📄</span>Licenças & Privacidade</span>
+                    <span style="color: var(--text-grey);">›</span>
+                </div>
+            </div>
+
+            <div class="mobile-stack" style="display: flex; gap: 16px; margin-top: 24px;">
+                <button id="edit-profile-btn" class="primary-btn" style="background-color: var(--card-dark); color: white; margin-top: 0;">EDITAR PERFIL</button>
+                <button id="logout-btn" class="primary-btn" style="background-color: var(--error-red); color: white; margin-top: 0;">SAIR DA CONTA</button>
+            </div>
+        </div>
+
+        <!-- Add Exercise Modal -->
+        <div id="add-ex-modal" class="screen hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100; background: rgba(10,10,10,0.98); backdrop-filter: blur(10px); padding-top: 40px; justify-content: flex-start;">
+            <div class="auth-container" style="margin: 0 auto; max-width: 500px; width: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 class="brand-logo small">NOVO EXERCÍCIO</h2>
+                    <a href="#" id="close-modal-btn" style="color: var(--text-grey); font-size: 1.2rem; text-decoration: none;">✕</a>
+                </div>
+                
+                <form id="add-ex-form">
+                    <div class="input-group">
+                        <label>NOME DO EXERCÍCIO</label>
+                        <input type="text" id="ex-name" placeholder="Ex: Cadeira Extensora" required>
+                    </div>
+                    <div class="mobile-stack" style="display: flex; gap: 16px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>SÉRIES</label>
+                            <input type="number" id="ex-sets" placeholder="4" required>
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>REPETIÇÕES</label>
+                            <input type="number" id="ex-reps" placeholder="12" required>
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>PESO (kg)</label>
+                            <input type="number" id="ex-weight" placeholder="30" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="submit-ex-btn" class="primary-btn">SALVAR NO TREINO</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Exercise Modal -->
+        <div id="edit-ex-modal" class="screen hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100; background: rgba(10,10,10,0.98); backdrop-filter: blur(10px); padding-top: 40px; justify-content: flex-start;">
+            <div class="auth-container" style="margin: 0 auto; max-width: 500px; width: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 class="brand-logo small">EDITAR EXERCÍCIO</h2>
+                    <a href="#" id="close-edit-modal-btn" style="color: var(--text-grey); font-size: 1.2rem; text-decoration: none;">✕</a>
+                </div>
+                
+                <form id="edit-ex-form">
+                    <input type="hidden" id="edit-ex-id">
+                    <div class="input-group">
+                        <label>NOME DO EXERCÍCIO</label>
+                        <input type="text" id="edit-ex-name" required>
+                    </div>
+                    <div class="mobile-stack" style="display: flex; gap: 16px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>SÉRIES</label>
+                            <input type="number" id="edit-ex-sets" required>
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>REPETIÇÕES</label>
+                            <input type="number" id="edit-ex-reps" required>
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>PESO (kg)</label>
+                            <input type="number" id="edit-ex-weight" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="submit-edit-ex-btn" class="primary-btn">ATUALIZAR EXERCÍCIO</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Food Modal -->
+        <div id="add-food-modal" class="screen hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100; background: rgba(10,10,10,0.98); backdrop-filter: blur(10px); padding-top: 40px; justify-content: flex-start;">
+            <div class="auth-container" style="margin: 0 auto; max-width: 500px; width: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 class="brand-logo small" id="meal-type-title">NOVO ALIMENTO</h2>
+                    <a href="#" id="close-food-btn" style="color: var(--text-grey); font-size: 1.2rem; text-decoration: none;">✕</a>
+                </div>
+                
+                <form id="add-food-form">
+                    <input type="hidden" id="food-meal-id">
+                    <div class="input-group">
+                        <label>ALIMENTO</label>
+                        <input type="text" id="food-name" placeholder="Ex: Frango Grelhado" required>
+                    </div>
+                    <div class="mobile-stack" style="display: flex; gap: 16px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>CALORIAS totais</label>
+                            <input type="number" id="food-cal" placeholder="150" required>
+                        </div>
+                    </div>
+                    <div class="mobile-stack" style="display: flex; gap: 16px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>PROT (g)</label>
+                            <input type="number" id="food-pro" placeholder="30" required>
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>CARB (g)</label>
+                            <input type="number" id="food-car" placeholder="0" required>
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>GORD (g)</label>
+                            <input type="number" id="food-fat" placeholder="3" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="submit-food-btn" class="primary-btn">ADICIONAR REFEIÇÃO</button>
+                </form>
+            </div>
+        </div>
+
+    </div> <!-- End App -->
+
+    <!-- Global Bottom Nav -->
+    <nav class="bottom-nav hidden" id="main-nav">
+        <button class="nav-item active" data-target="dashboard-screen">🏠</button>
+        <button class="nav-item" data-target="workouts-screen">⚡</button>
+        <button class="nav-item" data-target="profile-screen">👤</button>
+    </nav>
+
+        <!-- Legal Modal -->
+        <div id="legal-modal" class="screen hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 200; background: rgba(10,10,10,0.98); backdrop-filter: blur(10px); padding-top: 40px; justify-content: flex-start;">
+            <div class="auth-container" style="margin: 0 auto; max-width: 500px; width: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 class="brand-logo small" id="legal-title" style="color: var(--text-white); font-style: normal; letter-spacing: 1px;">LEGAL</h2>
+                    <a href="#" onclick="event.preventDefault(); document.getElementById('legal-modal').classList.add('hidden'); document.getElementById('legal-modal').classList.remove('active');" style="color: var(--text-grey); font-size: 1.2rem; text-decoration: none;">✕</a>
+                </div>
+                <div id="legal-content" style="color: var(--text-grey); line-height: 1.6; font-size: 0.9rem; text-align: justify; padding: 24px; background: rgba(20,20,20,0.7); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                    <!-- Injected Content -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Config Modal -->
+        <div id="config-modal" class="screen hidden" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 200; background: rgba(10,10,10,0.98); backdrop-filter: blur(10px); padding-top: 40px; justify-content: flex-start;">
+            <div class="auth-container" style="margin: 0 auto; max-width: 500px; width: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 class="brand-logo small" style="color: var(--text-white); font-style: normal; letter-spacing: 1px;">CONFIGURAÇÕES</h2>
+                    <a href="#" onclick="event.preventDefault(); document.getElementById('config-modal').classList.add('hidden'); document.getElementById('config-modal').classList.remove('active');" style="color: var(--text-grey); font-size: 1.2rem; text-decoration: none;">✕</a>
+                </div>
+                
+                <div class="glass" style="padding: 0; margin-bottom: 24px;">
+                    <div style="padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="font-weight: 600; font-size: 0.9rem;">Notificações Push</span>
+                            <div style="color: var(--text-grey); font-size: 0.75rem; margin-top: 4px;">Lembretes de Água e Treino</div>
+                        </div>
+                        <input type="checkbox" checked style="width: auto; accent-color: var(--neon-yellow); transform: scale(1.3);">
+                    </div>
+                    <div style="padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="font-weight: 600; font-size: 0.9rem;">Sistema de Medidas</span>
+                            <div style="color: var(--text-grey); font-size: 0.75rem; margin-top: 4px;">Quilogramas (kg) / Centímetros (cm)</div>
+                        </div>
+                        <span style="color: var(--neon-yellow); font-size: 0.8rem; font-weight: bold;">MÉTRICO</span>
+                    </div>
+                    <div id="theme-toggle-btn" style="padding: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                        <div>
+                            <span style="font-weight: 600; font-size: 0.9rem;">Modo de Exibição</span>
+                            <div style="color: var(--text-grey); font-size: 0.75rem; margin-top: 4px;">Premium Theme Switch</div>
+                        </div>
+                        <span id="theme-status" style="color: var(--neon-yellow); font-size: 0.8rem; font-weight: bold;">DARK</span>
+                    </div>
+                </div>
+                
+                <button onclick="window.showToast('Preferências salvas com sucesso!'); document.getElementById('config-modal').classList.add('hidden'); document.getElementById('config-modal').classList.remove('active');" class="primary-btn">SALVAR ALTERAÇÕES</button>
+            </div>
+        </div>
+
+        <!-- Global Toast Container -->
+        <div id="toast-container" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; width: 90%; max-width: 400px; pointer-events: none; display: flex; flex-direction: column; gap: 8px;"></div>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
